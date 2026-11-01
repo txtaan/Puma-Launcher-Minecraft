@@ -98,24 +98,24 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 /* ---------- Buttons & inputs ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 38px; padding: 0 16px; border-radius: var(--radius-s);
+  height: 38px; padding: 0 18px; border-radius: 999px;
   font-weight: var(--font-weight); white-space: nowrap;
   transition: transform 0.1s, background 0.15s, box-shadow 0.15s, opacity 0.15s;
 }
 .btn:active:not(:disabled) { transform: translateY(1px); }
-.btn-sm { height: 32px; padding: 0 12px; font-size: 13px; }
+.btn-sm { height: 32px; padding: 0 14px; font-size: 13px; }
 .btn-lg { height: 46px; font-size: 15px; }
-.btn-primary { background: var(--brand-gradient); color: var(--text-on-accent); box-shadow: var(--shadow-glow); }
+.btn-primary { background: var(--primary-bg); color: var(--primary-text); box-shadow: var(--shadow-glow); }
 .btn-primary:hover:not(:disabled) { filter: brightness(1.1); }
 .btn-ghost { background: var(--surface); border: 1px solid var(--border); }
 .btn-ghost:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--border-strong); }
 .btn-danger { background: var(--danger); color: #fff; }
-.icon-btn { width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--radius-s); color: var(--text-muted); flex-shrink: 0; }
+.icon-btn { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; color: var(--text-muted); flex-shrink: 0; transition: background 0.15s, color 0.15s; }
 .icon-btn:hover { background: var(--surface-hover); color: var(--text); }
 .icon-btn.danger:hover { color: var(--danger); }
 
 .field { display: flex; flex-direction: column; gap: 6px; }
-.field > span { font-size: 12px; font-weight: var(--font-weight); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.field > span { font-size: 12px; font-weight: var(--font-weight); color: var(--text-muted); }
 .field input, .field select, .play-instance select {
   height: 40px; padding: 0 12px; border-radius: var(--radius-s);
   background: var(--input-bg); border: 1px solid var(--border-strong); outline: none;
@@ -128,10 +128,16 @@ select option { background: var(--bg-elev); color: var(--text); }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
 .span-2 { grid-column: span 2; }
 
-.segmented { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); gap: 2px; }
-.segmented button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 7px; font-weight: var(--font-weight); font-size: 13px; color: var(--text-muted); }
-.segmented button.active { background: var(--surface-strong); color: var(--text); }
-.search { display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 36px; border-radius: var(--radius-s); background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); }
+/* Tabs are separate pills: the chosen one is filled and bright, the others stay quiet until pointed at */
+.segmented { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.segmented button {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 999px;
+  font-weight: var(--font-weight); font-size: 13px; color: var(--text-muted);
+  background: var(--surface); border: 1px solid var(--border); transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.segmented button:hover { color: var(--text); background: var(--surface-hover); }
+.segmented button.active { background: var(--surface-strong); border-color: var(--border-strong); color: var(--text); }
+.search { display: flex; align-items: center; gap: 8px; padding: 0 14px; height: 36px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); }
 .search input { flex: 1; min-width: 0; background: none; border: 0; outline: none; width: 200px; color: var(--text); }
 .search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
 
@@ -150,7 +156,7 @@ select option { background: var(--bg-elev); color: var(--text); }
 .link-btn { padding: 0; font-size: inherit; color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
 .link-btn:hover { color: var(--text); }
 
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-l); }
 .glass { background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(24px) saturate(140%); }
 .error-box { padding: 10px 14px; border-radius: var(--radius-s); background: var(--danger-soft); border: 1px solid var(--danger-border); color: var(--danger-text); font-size: 13px; user-select: text; }
 .hint { font-size: 12px; color: var(--text-muted); text-align: center; line-height: 1.5; }
@@ -207,7 +213,7 @@ select option { background: var(--bg-elev); color: var(--text); }
 .hero-sub { font-size: 15px; color: var(--hero-sub); opacity: 0.9; margin-bottom: 24px; }
 .play-bar { display: flex; align-items: center; gap: 16px; padding: 12px 12px 12px 20px; border-radius: 16px; max-width: 620px; margin: 0 auto; }
 .play-instance { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.play-label { font-size: 11px; font-weight: var(--font-weight); text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; }
+.play-label { font-size: 11px; font-weight: var(--font-weight); opacity: 0.7; }
 .play-instance select {
   appearance: none; padding: 0 36px 0 16px; border-color: rgba(255, 255, 255, 0.2); font-weight: var(--font-weight);
   background: rgba(0, 0, 0, 0.25) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 23px center / 10px 6px;
@@ -237,14 +243,15 @@ select option { background: var(--bg-elev); color: var(--text); }
 .news-card.release::after, .news-card.snapshot::after { content: ''; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; border-radius: 50%; filter: blur(40px); opacity: 0.4; }
 .news-card.release::after { background: var(--release-glow); }
 .news-card.snapshot::after { background: var(--snapshot-glow); }
-.badge { font-size: 11px; font-weight: var(--font-weight); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+/* Section labels are small tags, like "Assigned" above a list */
+.badge { align-self: flex-start; display: inline-flex; padding: 4px 10px; border-radius: var(--radius-s); background: var(--surface-strong); font-size: 12px; font-weight: var(--font-weight); color: var(--text-muted); }
 .quick-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; align-self: stretch; }
 .quick-actions .btn { margin-top: 0; }
 /* A server address can be long: the button keeps to the card's width and cuts the address short */
 .quick-join { max-width: 100%; }
 .quick-join > * { flex-shrink: 0; }
 .quick-join span:last-child { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.section-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin: 8px 0 12px; }
+.section-title { font-size: 13px; color: var(--text-muted); margin: 8px 0 12px; }
 .recent-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 /* min-width: 0 so a long name is cut short instead of widening its column */
 .recent { display: flex; align-items: center; gap: 12px; padding: 12px; text-align: left; position: relative; min-width: 0; }

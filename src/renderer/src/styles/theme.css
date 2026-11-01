@@ -11,16 +11,16 @@
   --font-weight: 400;
   --font-weight-medium: 500;
 
-  --bg: #0b0b14;
-  --bg-elev: #12121e;
-  --surface: rgba(255, 255, 255, 0.04);
-  --surface-hover: rgba(255, 255, 255, 0.07);
-  --surface-strong: rgba(255, 255, 255, 0.1);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --bg: #0f0f11;
+  --bg-elev: #161618;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --surface-strong: rgba(255, 255, 255, 0.09);
+  --border: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.11);
 
-  --text: #f4f4fb;
-  --text-muted: #9a9ab3;
+  --text: #ededef;
+  --text-muted: #8a8a90;
   --text-on-accent: #ffffff;
 
   /* Accent: the night blues of the home screen (navigation #5693b7 / #5485a7, card glows #6285b2 / #355888) */
@@ -41,28 +41,31 @@
   --warning-text: #fcd34d;
   --focus-ring: rgba(84, 133, 167, 0.3);
 
-  --titlebar-bg: rgba(11, 11, 20, 0.85);
-  --input-bg: rgba(0, 0, 0, 0.25);
+  --titlebar-bg: #08080a;
+  --input-bg: rgba(0, 0, 0, 0.3);
   --toggle-off: var(--surface-strong);
   --scrim: rgba(0, 0, 0, 0.6);
-  --glass-bg: rgba(18, 18, 30, 0.55);
-  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-bg: rgba(20, 20, 22, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.07);
   --login-glow: #1a1033;
-  --console-bg: rgba(8, 8, 14, 0.96);
+  --console-bg: rgba(10, 10, 12, 0.97);
   --log-text: #c9c9d9;
 
   /* Primary button / brand gradient */
   --brand-gradient: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  /* Primary buttons: near-white on the dark theme, like the rest of its monochrome look */
+  --primary-bg: linear-gradient(180deg, #f4f4f5 0%, #d4d4d8 100%);
+  --primary-text: #111113;
   /* Welcome screen: primary button and hint text over the jungle scene */
   --welcome-gradient: linear-gradient(135deg, #5780b0 0%, #9fc369 100%);
   --welcome-hint: #b7b7b7;
 
   /* App frame: title bar, sidebar navigation and account avatar */
-  --titlebar-text: #9a9ab3;
-  --sidebar-bg: #12121e;
-  --nav-text: #5693b7;
+  --titlebar-text: #8a8a90;
+  --sidebar-bg: #08080a;
+  --nav-text: #8a8a90;
   --nav-indicator: #5485a7;
-  --avatar-bg: linear-gradient(135deg, #20314c 0%, #6a639c 100%);
+  --avatar-bg: linear-gradient(135deg, #2a2a2e 0%, #4a4a52 100%);
 
   /* Home screen: hero glow, subtitle, Play button and version-card glows */
   --hero-shadow: 0 20px 60px rgba(216, 216, 216, 0.25);
@@ -72,13 +75,13 @@
   --snapshot-glow: #355888;
 
   /* Skins: behind the 3D models and skin pictures */
-  --stage-bg: radial-gradient(ellipse at 50% 30%, #25304a 0%, #151522 58%, #0e0e17 100%);
+  --stage-bg: radial-gradient(ellipse at 50% 30%, #26282e 0%, #161618 58%, #0f0f11 100%);
 
   --radius-s: 8px;
   --radius: 12px;
   --radius-l: 20px;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  --shadow-glow: 0 10px 40px rgba(84, 133, 167, 0.3);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  --shadow-glow: none;
 
   --sidebar-w: 220px;
   --titlebar-h: 40px;
@@ -86,6 +89,8 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
+  --primary-bg: var(--brand-gradient);
+  --primary-text: var(--text-on-accent);
 
   --bg: #e7e7e7;
   --bg-elev: #ffffff;
