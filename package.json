@@ -103,7 +103,7 @@
     "electron-vite": "^6.0.0",
     "three": "^0.187.0",
     "typescript": "^7.0.2",
-    "vite": "^8.3.5"
+    "vite": "^8.4.4"
   },
   "author": "txtaan",
   "homepage": "https://github.com/txtaan/Puma-Launcher-Minecraft"
